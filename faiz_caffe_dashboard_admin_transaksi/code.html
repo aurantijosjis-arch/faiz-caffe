@@ -1,0 +1,1171 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faiz Caffe — Dashboard Admin &amp; Transaksi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#0284C7',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#712C00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#92400E',
+        'light-on-primary-container': '#FFC2A5',
+        'light-secondary': '#006398',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#5BB8FE',
+        'light-on-secondary-container': '#00476E',
+        'light-tertiary': '#00446D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#005C92',
+        'light-on-tertiary-container': '#A8D3FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FDF9E9',
+        'light-on-background': '#1C1C13',
+        'light-surface': '#FDF9E9',
+        'light-surface-dim': '#DEDACB',
+        'light-surface-bright': '#FDF9E9',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8F4E4',
+        'light-surface-container': '#F2EEDE',
+        'light-surface-container-high': '#ECE8D9',
+        'light-surface-container-highest': '#E6E3D3',
+        'light-on-surface': '#1C1C13',
+        'light-surface-variant': '#F9DDD1',
+        'light-on-surface-variant': '#55433A',
+        'light-outline': '#887269',
+        'light-outline-variant': '#DCC1B6',
+        'light-inverse-surface': '#323126',
+        'light-inverse-on-surface': '#F5F1E1',
+        'light-inverse-primary': '#FFB693',
+        'dark-primary': '#FFB693',
+        'dark-on-primary': '#562000',
+        'dark-primary-container': '#92400E',
+        'dark-on-primary-container': '#FFC2A5',
+        'dark-secondary': '#93CCFF',
+        'dark-on-secondary': '#003351',
+        'dark-secondary-container': '#3198DC',
+        'dark-on-secondary-container': '#001221',
+        'dark-tertiary': '#98CBFF',
+        'dark-on-tertiary': '#003354',
+        'dark-tertiary-container': '#005C92',
+        'dark-on-tertiary-container': '#A8D3FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#14140B',
+        'dark-on-background': '#E6E3D3',
+        'dark-surface': '#14140B',
+        'dark-surface-dim': '#14140B',
+        'dark-surface-bright': '#3B3A2F',
+        'dark-surface-container-lowest': '#0F0F06',
+        'dark-surface-container-low': '#1C1C13',
+        'dark-surface-container': '#212016',
+        'dark-surface-container-high': '#2B2A20',
+        'dark-surface-container-highest': '#36352B',
+        'dark-on-surface': '#E6E3D3',
+        'dark-surface-variant': '#55433A',
+        'dark-on-surface-variant': '#DCC1B6',
+        'dark-outline': '#A38C82',
+        'dark-outline-variant': '#55433A',
+        'dark-inverse-surface': '#E6E3D3',
+        'dark-inverse-on-surface': '#323126',
+        'dark-inverse-primary': '#9A4614',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'card-hover': '220ms',
+        'surface-enter': '260ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-hover': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up { animation: fadeSlideUp 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes bellRing {
+      0%, 100% { transform: rotate(0deg); }
+      15% { transform: rotate(14deg); }
+      30% { transform: rotate(-12deg); }
+      45% { transform: rotate(8deg); }
+      60% { transform: rotate(-6deg); }
+      75% { transform: rotate(3deg); }
+    }
+    .animate-bell-ring { animation: bellRing 700ms ease-in-out; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary selection:text-light-on-primary">
+
+  <div class="min-h-[1024px] flex flex-col pb-24" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top App Shell Header (Matches Storefront Shell) -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-[1440px] mx-auto px-gutter-md sm:px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;">local_cafe</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-light-on-surface leading-none" data-design-text-token="title-lg">Faiz Caffe</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Panel Admin &amp; Riwayat Transaksi</span>
+          </div>
+        </div>
+
+        <nav class="flex flex-wrap items-center gap-gutter-sm" aria-label="Navigasi Admin">
+          <div class="inline-flex items-center rounded-full bg-light-surface-container-low border border-light-outline-variant p-gutter-xs">
+            <button type="button" data-tab="overview" class="admin-tab-btn rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-label text-label-sm transition-transform duration-state-change active:scale-95" data-design-text-token="label-sm">
+              Ringkasan &amp; Transaksi
+            </button>
+            <button type="button" data-tab="menu" class="admin-tab-btn rounded-full text-light-on-surface-variant hover:text-light-on-surface px-gutter-md py-gutter-xs font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">
+              Kelola Menu
+            </button>
+          </div>
+
+          <button type="button" id="sound-toggle-btn" aria-pressed="true" class="inline-flex items-center gap-gutter-xs rounded-full bg-success-container text-on-success-container px-gutter-md py-gutter-xs font-label text-label-sm transition-transform duration-state-change hover:-translate-y-0.5 active:scale-95" data-design-text-token="label-sm">
+            <span id="sound-toggle-icon" class="material-symbols-outlined text-body-lg" aria-hidden="true">volume_up</span>
+            <span id="sound-toggle-label">Suara Aktif</span>
+          </button>
+
+          <div class="relative">
+            <button type="button" id="notif-bell-btn" aria-label="Notifikasi pesanan masuk" aria-expanded="false" class="relative inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container transition-transform duration-state-change active:scale-95">
+              <span id="notif-bell-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+              <span id="notif-badge" class="absolute -top-1 -right-1 min-w-5 h-5 rounded-full bg-light-primary text-light-on-primary px-1 flex items-center justify-center font-mono text-mono-sm tabular-nums">2</span>
+            </button>
+
+            <div id="notif-popover" hidden class="absolute right-0 mt-2 w-80 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-xl p-gutter-md z-40 flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm pb-gutter-xs border-b border-light-outline-variant">
+                <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Notifikasi Pesanan</span>
+                <button type="button" id="test-order-btn" class="inline-flex items-center gap-1 rounded-full bg-light-primary text-light-on-primary px-gutter-sm py-gutter-xs font-label text-label-sm hover:bg-light-primary-container transition-transform active:scale-95" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">campaign</span>
+                  <span>Tes Suara</span>
+                </button>
+              </div>
+              <div id="notif-list" class="flex flex-col gap-gutter-xs max-h-60 overflow-y-auto">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+
+          <button type="button" id="shift-report-btn" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-secondary text-light-on-secondary px-gutter-md py-gutter-xs font-label text-label-sm transition-transform duration-state-change hover:-translate-y-0.5 active:scale-95" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">point_of_sale</span>
+            <span>Tutup Kasir</span>
+          </button>
+
+          <button type="button" id="export-csv-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant px-gutter-md py-gutter-xs transition-transform duration-state-change hover:-translate-y-0.5 hover:bg-light-surface-container-low active:scale-95">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">download</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Ekspor CSV</span>
+          </button>
+
+          <a id="admin-lock-btn" href="../admin-login/FaizCaffeAdminLogin.html" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-error-container text-light-on-error-container px-gutter-md py-gutter-xs font-label text-label-sm transition-transform duration-state-change hover:-translate-y-0.5 active:scale-95" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">lock</span>
+            <span>Kunci / Keluar</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Admin Workspace -->
+    <main class="flex-1 max-w-[1440px] w-full mx-auto px-gutter-md sm:px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Live Incoming Order Alert Banner -->
+      <section id="incoming-order-banner" hidden aria-live="assertive" class="rounded-xl bg-light-primary text-light-on-primary p-gutter-md sm:p-gutter-lg shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md animate-fade-up">
+        <div class="flex items-start sm:items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded-full bg-light-on-primary/15 flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md animate-bell-ring" aria-hidden="true">notifications_active</span>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <span class="rounded-full bg-light-on-primary/20 px-gutter-sm py-0.5 font-label text-label-sm" data-design-text-token="label-sm">Pesanan Baru Masuk!</span>
+              <span id="banner-order-id" class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">#RK-2049</span>
+            </div>
+            <p id="banner-order-detail" class="font-body text-body-md mt-gutter-xs" data-design-text-token="body-md">Pembeli baru saja memesan • Segera siapkan di bar.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <button type="button" id="banner-process-btn" class="rounded-full bg-light-surface text-light-primary px-gutter-md py-gutter-xs font-label text-label-sm hover:bg-light-surface-container transition-transform active:scale-95" data-design-text-token="label-sm">
+            Kerjakan Sekarang
+          </button>
+          <button type="button" id="banner-dismiss-btn" aria-label="Tutup notifikasi" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-on-primary/15 hover:bg-light-on-primary/25 transition-colors">
+            <span class="material-symbols-outlined text-title-md">close</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB 1: OVERVIEW & TRANSACTIONS -->
+      <div id="tab-overview" class="flex flex-col gap-gutter-lg">
+
+        <!-- 4 KPI Metric Cards -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch" aria-label="Ringkasan Performa Hari Ini">
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-title-md text-light-on-surface-variant" data-design-text-token="title-md">Pendapatan Hari Ini</h2>
+              <span class="font-label text-label-sm text-on-success-container bg-success-container px-gutter-sm py-gutter-xs rounded-full tabular-nums" data-design-text-token="label-sm">+14.2%</span>
+            </header>
+            <div>
+              <p class="font-mono text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">Rp 4.850.000</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs" data-design-text-token="body-sm">Dibanding Rp 4.245.000 kemarin</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-title-md text-light-on-surface-variant" data-design-text-token="title-md">Total Transaksi</h2>
+              <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">receipt_long</span>
+            </header>
+            <div>
+              <p class="font-mono text-headline-md text-light-on-surface tabular-nums" id="kpi-total-tx" data-design-text-token="headline-md">142 Pesanan</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs" data-design-text-token="body-sm">138 selesai • 4 sedang diproses</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-title-md text-light-on-surface-variant" data-design-text-token="title-md">Menu Terlaris</h2>
+              <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">local_fire_department</span>
+            </header>
+            <div>
+              <p class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Es Kopi Gula Aren</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs tabular-nums" data-design-text-token="body-sm">58 gelas terjual hari ini</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-title-md text-light-on-surface-variant" data-design-text-token="title-md">Rata-rata Keranjang</h2>
+              <span class="font-label text-label-sm text-light-secondary bg-light-surface-container px-gutter-sm py-gutter-xs rounded-full" data-design-text-token="label-sm">QRIS 68%</span>
+            </header>
+            <div>
+              <p class="font-mono text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">Rp 34.150</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs" data-design-text-token="body-sm">Tunai 22% • E-Wallet 10%</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- Split Analytics & Live Orders -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+          <!-- Revenue & Category Split (7 cols) -->
+          <div class="lg:col-span-7 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Tren Penjualan Mingguan</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Perbandingan omzet Coffee &amp; Non-Coffee 7 hari terakhir</p>
+              </div>
+              <div class="flex items-center gap-gutter-md">
+                <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">
+                  <span class="w-3 h-3 rounded-full bg-light-primary"></span>Coffee (64%)
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">
+                  <span class="w-3 h-3 rounded-full bg-light-secondary"></span>Non-Coffee (36%)
+                </span>
+              </div>
+            </header>
+
+            <!-- Clean Responsive CSS Bar Chart -->
+            <div class="grid grid-cols-7 gap-gutter-sm items-end h-48 pt-gutter-md border-b border-light-outline-variant pb-gutter-sm">
+              <div class="flex flex-col items-center gap-gutter-xs h-full justify-end group">
+                <div class="w-full max-w-[36px] flex flex-col justify-end h-36 gap-0.5">
+                  <div class="w-full bg-light-secondary rounded-t-sm transition-transform duration-state-change group-hover:scale-y-105" style="height: 28%"></div>
+                  <div class="w-full bg-light-primary rounded-b-sm transition-transform duration-state-change group-hover:scale-y-105" style="height: 48%"></div>
+                </div>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Sen</span>
+              </div>
+              <div class="flex flex-col items-center gap-gutter-xs h-full justify-end group">
+                <div class="w-full max-w-[36px] flex flex-col justify-end h-36 gap-0.5">
+                  <div class="w-full bg-light-secondary rounded-t-sm" style="height: 24%"></div>
+                  <div class="w-full bg-light-primary rounded-b-sm" style="height: 42%"></div>
+                </div>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Sel</span>
+              </div>
+              <div class="flex flex-col items-center gap-gutter-xs h-full justify-end group">
+                <div class="w-full max-w-[36px] flex flex-col justify-end h-36 gap-0.5">
+                  <div class="w-full bg-light-secondary rounded-t-sm" style="height: 32%"></div>
+                  <div class="w-full bg-light-primary rounded-b-sm" style="height: 52%"></div>
+                </div>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Rab</span>
+              </div>
+              <div class="flex flex-col items-center gap-gutter-xs h-full justify-end group">
+                <div class="w-full max-w-[36px] flex flex-col justify-end h-36 gap-0.5">
+                  <div class="w-full bg-light-secondary rounded-t-sm" style="height: 30%"></div>
+                  <div class="w-full bg-light-primary rounded-b-sm" style="height: 50%"></div>
+                </div>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Kam</span>
+              </div>
+              <div class="flex flex-col items-center gap-gutter-xs h-full justify-end group">
+                <div class="w-full max-w-[36px] flex flex-col justify-end h-36 gap-0.5">
+                  <div class="w-full bg-light-secondary rounded-t-sm" style="height: 36%"></div>
+                  <div class="w-full bg-light-primary rounded-b-sm" style="height: 58%"></div>
+                </div>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Jum</span>
+              </div>
+              <div class="flex flex-col items-center gap-gutter-xs h-full justify-end group">
+                <div class="w-full max-w-[36px] flex flex-col justify-end h-36 gap-0.5">
+                  <div class="w-full bg-light-secondary rounded-t-sm" style="height: 38%"></div>
+                  <div class="w-full bg-light-primary rounded-b-sm" style="height: 62%"></div>
+                </div>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Sab</span>
+              </div>
+              <div class="flex flex-col items-center gap-gutter-xs h-full justify-end group">
+                <div class="w-full max-w-[36px] flex flex-col justify-end h-36 gap-0.5">
+                  <div class="w-full bg-light-secondary rounded-t-sm" style="height: 34%"></div>
+                  <div class="w-full bg-light-primary rounded-b-sm" style="height: 60%"></div>
+                </div>
+                <span class="font-mono text-mono-sm text-light-primary font-bold" data-design-text-token="mono-sm">Min</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Order Queue (5 cols) -->
+          <div class="lg:col-span-5 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Antrean Barista</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Pesanan masuk yang perlu disiapkan</p>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" id="simulate-order-btn" class="inline-flex items-center gap-1 rounded-full bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-xs font-label text-label-sm text-light-primary hover:bg-light-surface-container transition-transform active:scale-95" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">add_alert</span>
+                  <span>Simulasi</span>
+                </button>
+                <span class="rounded-full bg-warning-container text-on-warning-container px-gutter-sm py-gutter-xs font-label text-label-sm tabular-nums" id="queue-count" data-design-text-token="label-sm">2 aktif</span>
+              </div>
+            </header>
+
+            <div id="live-queue-list" class="flex flex-col gap-gutter-sm">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- Full-Width Transaction History Table -->
+        <section class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Riwayat Transaksi Lengkap</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Pantau seluruh pembayaran QRIS, Tunai, dan E-Wallet secara real-time</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <div class="relative w-full sm:w-64">
+                <span class="material-symbols-outlined text-body-lg text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+                <input type="search" id="tx-search" placeholder="Cari ID, nama, atau menu..." aria-label="Cari transaksi" class="w-full rounded-full bg-light-surface-container-low border border-light-outline-variant pl-10 pr-gutter-md py-gutter-xs font-body text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+
+              <select id="tx-payment-filter" aria-label="Filter metode pembayaran" class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option value="Semua">Semua Pembayaran</option>
+                <option value="QRIS">QRIS</option>
+                <option value="Tunai">Tunai</option>
+                <option value="E-Wallet">E-Wallet</option>
+              </select>
+            </div>
+          </header>
+
+          <!-- Status Filter Chips -->
+          <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter status transaksi">
+            <button type="button" data-status="Semua" class="tx-status-chip rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-label text-label-sm transition-transform active:scale-95" data-design-text-token="label-sm">Semua Status</button>
+            <button type="button" data-status="Selesai" class="tx-status-chip rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface px-gutter-md py-gutter-xs font-label text-label-sm hover:bg-light-surface-container transition-colors" data-design-text-token="label-sm">Selesai</button>
+            <button type="button" data-status="Diproses" class="tx-status-chip rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface px-gutter-md py-gutter-xs font-label text-label-sm hover:bg-light-surface-container transition-colors" data-design-text-token="label-sm">Diproses</button>
+            <button type="button" data-status="Dibatalkan" class="tx-status-chip rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface px-gutter-md py-gutter-xs font-label text-label-sm hover:bg-light-surface-container transition-colors" data-design-text-token="label-sm">Dibatalkan</button>
+          </div>
+
+          <!-- Interactive Table -->
+          <div class="w-full overflow-x-auto rounded-lg border border-light-outline-variant">
+            <!-- COMPONENT: table-interactive -->
+            <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="w-full">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant"><span class="font-label text-label-sm" data-design-text-token="label-sm">ID Pesanan</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant"><span class="font-label text-label-sm" data-design-text-token="label-sm">Waktu</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant"><span class="font-label text-label-sm" data-design-text-token="label-sm">Pelanggan / Meja</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant"><span class="font-label text-label-sm" data-design-text-token="label-sm">Pesanan</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant"><span class="font-label text-label-sm" data-design-text-token="label-sm">Metode</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant"><span class="font-label text-label-sm" data-design-text-token="label-sm">Total</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant"><span class="font-label text-label-sm" data-design-text-token="label-sm">Status</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm text-right text-light-on-surface-variant"><span class="font-label text-label-sm" data-design-text-token="label-sm">Aksi</span></th>
+                  </tr>
+                </thead>
+                <tbody id="tx-table-body" class="divide-y divide-light-outline-variant">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- TAB 2: KELOLA MENU -->
+      <div id="tab-menu" hidden class="flex flex-col gap-gutter-lg">
+        <section class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Manajemen Katalog Menu</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Atur harga, stok ketersediaan Coffee &amp; Non-Coffee, atau tambah menu baru</p>
+            </div>
+            <!-- COMPONENT: button-with-icon -->
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" id="open-add-menu-btn" class="group inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm shadow-sm transition-transform duration-state-change hover:-translate-y-0.5 hover:bg-light-primary-container active:scale-95">
+              <span class="material-symbols-outlined text-title-lg transition-transform duration-state-change group-hover:rotate-90" aria-hidden="true">add</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Tambah Menu Baru</span>
+            </button>
+          </header>
+
+          <div class="w-full overflow-x-auto rounded-lg border border-light-outline-variant">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant"><span class="font-label text-label-sm" data-design-text-token="label-sm">Nama Menu</span></th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant"><span class="font-label text-label-sm" data-design-text-token="label-sm">Kategori</span></th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant"><span class="font-label text-label-sm" data-design-text-token="label-sm">Harga</span></th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm text-light-on-surface-variant"><span class="font-label text-label-sm" data-design-text-token="label-sm">Ketersediaan</span></th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm text-right text-light-on-surface-variant"><span class="font-label text-label-sm" data-design-text-token="label-sm">Ubah Status</span></th>
+                </tr>
+              </thead>
+              <tbody id="admin-menu-body" class="divide-y divide-light-outline-variant">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Transaction Detail Modal -->
+  <dialog id="tx-detail-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="tx-modal-title" class="rounded-xl bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant p-gutter-lg shadow-xl max-w-md w-full backdrop:bg-light-inverse-surface/40">
+    <header class="flex items-start justify-between gap-gutter-md mb-gutter-md">
+      <div>
+        <h2 id="tx-modal-title" class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Struk Transaksi #RK-2048</h2>
+        <p id="tx-modal-meta" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">10:42 WIB • Raka Pratama (Meja 04)</p>
+      </div>
+      <button type="button" id="close-tx-modal" aria-label="Tutup detail" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container-high">
+        <span class="material-symbols-outlined text-title-md">close</span>
+      </button>
+    </header>
+    <div id="tx-modal-body" class="flex flex-col gap-gutter-sm py-gutter-sm border-y border-light-outline-variant">
+      <!-- Populated by JS -->
+    </div>
+    <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-md mt-gutter-sm">
+      <button type="button" id="tx-modal-done" class="rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm hover:bg-light-primary-container transition-transform active:scale-95">
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Tutup</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <!-- Shift Close / Rekap Tutup Kasir Modal -->
+  <dialog id="shift-report-modal" aria-labelledby="shift-modal-title" class="rounded-xl bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant p-gutter-lg shadow-xl max-w-md w-full backdrop:bg-light-inverse-surface/40">
+    <header class="flex items-start justify-between gap-gutter-md mb-gutter-md">
+      <div>
+        <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">REKAP SHIFT HARIAN</span>
+        <h2 id="shift-modal-title" class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Tutup Kasir Faiz Caffe</h2>
+      </div>
+      <button type="button" id="close-shift-modal" aria-label="Tutup rekap" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container">
+        <span class="material-symbols-outlined text-title-md">close</span>
+      </button>
+    </header>
+    <div class="flex flex-col gap-gutter-sm py-gutter-sm border-y border-light-outline-variant">
+      <div class="flex justify-between items-center">
+        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Modal Awal Laci</span>
+        <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">Rp 300.000</span>
+      </div>
+      <div class="flex justify-between items-center">
+        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Total Pembayaran QRIS</span>
+        <span id="shift-qris-total" class="font-mono text-mono-md text-light-secondary tabular-nums" data-design-text-token="mono-md">Rp 0</span>
+      </div>
+      <div class="flex justify-between items-center">
+        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Total Pembayaran Tunai</span>
+        <span id="shift-cash-total" class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">Rp 0</span>
+      </div>
+      <div class="flex justify-between items-center">
+        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Total E-Wallet</span>
+        <span id="shift-ewallet-total" class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">Rp 0</span>
+      </div>
+      <div class="flex justify-between items-center pt-gutter-sm border-t border-dashed border-light-outline-variant">
+        <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Estimasi Kas di Laci</span>
+        <span id="shift-drawer-total" class="font-mono text-title-lg text-light-primary tabular-nums" data-design-text-token="title-lg">Rp 300.000</span>
+      </div>
+    </div>
+    <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-md mt-gutter-sm">
+      <button type="button" id="shift-cancel-btn" class="rounded-full border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-xs font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Batal</button>
+      <button type="button" id="shift-confirm-btn" class="rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-xs font-label text-label-sm hover:bg-light-primary-container transition-transform active:scale-95" data-design-text-token="label-sm">Selesaikan Shift</button>
+    </footer>
+  </dialog>
+
+  <!-- Add Menu Modal -->
+  <dialog id="add-menu-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="add-menu-title" class="rounded-xl bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant p-gutter-lg shadow-xl max-w-md w-full backdrop:bg-light-inverse-surface/40">
+    <header class="flex items-start justify-between gap-gutter-md mb-gutter-md">
+      <h2 id="add-menu-title" class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Tambah Menu Baru</h2>
+      <button type="button" id="close-add-menu" aria-label="Tutup dialog" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container-high">
+        <span class="material-symbols-outlined text-title-md">close</span>
+      </button>
+    </header>
+    <form id="add-menu-form" class="flex flex-col gap-gutter-sm">
+      <div>
+        <label for="new-menu-name" class="block font-label text-label-sm text-light-on-surface-variant mb-gutter-xs" data-design-text-token="label-sm">Nama Minuman / Makanan</label>
+        <input type="text" id="new-menu-name" required placeholder="Contoh: Oatmilk Espresso" class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-xs font-body text-body-md text-light-on-surface">
+      </div>
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <div>
+          <label for="new-menu-cat" class="block font-label text-label-sm text-light-on-surface-variant mb-gutter-xs" data-design-text-token="label-sm">Kategori</label>
+          <select id="new-menu-cat" class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-xs font-body text-body-md text-light-on-surface">
+            <option value="Coffee">Coffee</option>
+            <option value="Non-Coffee">Non-Coffee</option>
+            <option value="Pastry">Pastry</option>
+          </select>
+        </div>
+        <div>
+          <label for="new-menu-price" class="block font-label text-label-sm text-light-on-surface-variant mb-gutter-xs" data-design-text-token="label-sm">Harga (Rp)</label>
+          <input type="number" id="new-menu-price" required min="5000" step="1000" value="28000" class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-on-surface">
+        </div>
+      </div>
+      <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-md mt-gutter-sm border-t border-light-outline-variant">
+        <button type="button" id="cancel-add-menu" class="rounded-full px-gutter-md py-gutter-sm text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Batal</span>
+        </button>
+        <button type="submit" class="rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm hover:bg-light-primary-container transition-transform active:scale-95">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Simpan Menu</span>
+        </button>
+      </footer>
+    </form>
+  </dialog>
+
+  <div id="admin-toast" hidden class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 rounded-full bg-light-inverse-surface text-light-inverse-on-surface px-gutter-lg py-gutter-sm shadow-lg flex items-center gap-gutter-sm animate-fade-up">
+    <span class="material-symbols-outlined text-title-md text-light-inverse-primary" aria-hidden="true">check_circle</span>
+    <span id="admin-toast-msg" class="font-label text-label-sm" data-design-text-token="label-sm">Perubahan disimpan</span>
+  </div>
+
+  <script>
+    const INITIAL_TX = [
+      { id: '#RK-2048', time: '10:42 WIB', customer: 'Raka Pratama • Meja 04', items: '2x Es Kopi Susu Gula Aren, 1x Classic Butter Croissant', method: 'QRIS', total: 76000, status: 'Diproses' },
+      { id: '#RK-2047', time: '10:35 WIB', customer: 'Nadia Kusuma • Takeaway', items: '1x Ceremonial Matcha Latte, 1x Iced Americano', method: 'E-Wallet', total: 56000, status: 'Diproses' },
+      { id: '#RK-2046', time: '10:18 WIB', customer: 'Dimas Wijaya • Meja 02', items: '2x Caffe Latte, 1x Signature Dark Chocolate', method: 'QRIS', total: 86000, status: 'Selesai' },
+      { id: '#RK-2045', time: '09:54 WIB', customer: 'Siti Rahma • Meja 07', items: '1x Caramel Macchiato, 2x Classic Butter Croissant', method: 'Tunai', total: 82000, status: 'Selesai' },
+      { id: '#RK-2044', time: '09:30 WIB', customer: 'Bima Santoso • Takeaway', items: '3x Iced Americano', method: 'QRIS', total: 72000, status: 'Selesai' },
+      { id: '#RK-2043', time: '09:12 WIB', customer: 'Ayu Lestari • Meja 01', items: '1x Iced Lychee Tea, 1x Es Kopi Susu Gula Aren', method: 'E-Wallet', total: 51000, status: 'Dibatalkan' },
+      { id: '#RK-2042', time: '08:45 WIB', customer: 'Fajar Nugroho • Takeaway', items: '2x Caffe Latte', method: 'Tunai', total: 58000, status: 'Selesai' }
+    ];
+
+    let transactions = [...INITIAL_TX];
+    try {
+      const saved = JSON.parse(localStorage.getItem('ruangkafe_orders') || '[]');
+      if (saved.length) transactions = [...saved, ...INITIAL_TX];
+    } catch (e) {}
+
+    let adminMenu = [
+      { id: 'kopi-aren', name: 'Es Kopi Susu Gula Aren', category: 'Coffee', price: 26000, available: true },
+      { id: 'americano', name: 'Iced Americano', category: 'Coffee', price: 24000, available: true },
+      { id: 'caffe-latte', name: 'Caffe Latte', category: 'Coffee', price: 29000, available: true },
+      { id: 'caramel-macchiato', name: 'Caramel Macchiato', category: 'Coffee', price: 34000, available: true },
+      { id: 'matcha-latte', name: 'Ceremonial Matcha Latte', category: 'Non-Coffee', price: 32000, available: true },
+      { id: 'dark-choco', name: 'Signature Dark Chocolate', category: 'Non-Coffee', price: 28000, available: true },
+      { id: 'lychee-tea', name: 'Iced Lychee Tea', category: 'Non-Coffee', price: 25000, available: true },
+      { id: 'croissant', name: 'Classic Butter Croissant', category: 'Pastry', price: 24000, available: true }
+    ];
+
+    try {
+      const savedSoldOut = JSON.parse(localStorage.getItem('faizcaffe_soldout') || '[]');
+      if (Array.isArray(savedSoldOut)) {
+        adminMenu.forEach(m => { if (savedSoldOut.includes(m.id)) m.available = false; });
+      }
+    } catch (e) {}
+
+    let statusFilter = 'Semua';
+    let paymentFilter = 'Semua';
+    let txSearch = '';
+
+    const formatRp = (n) => 'Rp ' + n.toLocaleString('id-ID');
+
+    function showAdminToast(msg) {
+      const t = document.getElementById('admin-toast');
+      document.getElementById('admin-toast-msg').textContent = msg;
+      t.hidden = false;
+      clearTimeout(window._adToast);
+      window._adToast = setTimeout(() => { t.hidden = true; }, 2600);
+    }
+
+    function statusBadge(status) {
+      if (status === 'Selesai') return `<span class="inline-flex items-center rounded-full bg-success-container text-on-success-container px-gutter-sm py-gutter-xs font-label text-label-sm" data-design-text-token="label-sm">Selesai</span>`;
+      if (status === 'Diproses') return `<span class="inline-flex items-center rounded-full bg-warning-container text-on-warning-container px-gutter-sm py-gutter-xs font-label text-label-sm" data-design-text-token="label-sm">Diproses</span>`;
+      return `<span class="inline-flex items-center rounded-full bg-light-error-container text-light-on-error-container px-gutter-sm py-gutter-xs font-label text-label-sm" data-design-text-token="label-sm">Dibatalkan</span>`;
+    }
+
+    function renderQueue() {
+      const queueEl = document.getElementById('live-queue-list');
+      const active = transactions.filter(t => t.status === 'Diproses');
+      document.getElementById('queue-count').textContent = `${active.length} aktif`;
+
+      if (!active.length) {
+        queueEl.innerHTML = `<div class="rounded-lg bg-light-surface-container-low p-gutter-md text-center">
+          <p class="font-body text-body-sm text-light-on-surface-variant">Semua pesanan sudah diselesaikan!</p>
+        </div>`;
+        return;
+      }
+
+      queueEl.innerHTML = active.slice(0, 3).map(tx => `
+        <div data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col min-w-0">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">${tx.id}</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant truncate" data-design-text-token="body-sm">• ${tx.customer}</span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface truncate mt-gutter-xs" data-design-text-token="body-md">${tx.items}</p>
+          </div>
+          <button type="button" onclick="completeOrder('${tx.id}')" class="shrink-0 rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-label text-label-sm hover:bg-light-primary-container transition-transform active:scale-95" data-design-text-token="label-sm">
+            Selesai
+          </button>
+        </div>
+      `).join('');
+    }
+
+    window.completeOrder = function(id) {
+      const tx = transactions.find(t => t.id === id);
+      if (tx) {
+        tx.status = 'Selesai';
+        if (window._faizSupabase) {
+          window._faizSupabase.from('orders').update({ status: 'Selesai' }).eq('order_code', id).then(() => {}).catch(() => {});
+        }
+        renderQueue();
+        renderTransactions();
+        showAdminToast(`Pesanan ${id} ditandai selesai`);
+      }
+    };
+
+    function renderTransactions() {
+      const tbody = document.getElementById('tx-table-body');
+      const filtered = transactions.filter(tx => {
+        const mStatus = statusFilter === 'Semua' || tx.status === statusFilter;
+        const mPay = paymentFilter === 'Semua' || tx.method === paymentFilter;
+        const mSearch = !txSearch || tx.id.toLowerCase().includes(txSearch) || tx.customer.toLowerCase().includes(txSearch) || tx.items.toLowerCase().includes(txSearch);
+        return mStatus && mPay && mSearch;
+      });
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="8" class="px-gutter-md py-gutter-lg text-center font-body text-body-sm text-light-on-surface-variant">Tidak ada transaksi yang sesuai filter.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(tx => `
+        <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <td class="px-gutter-md py-gutter-md whitespace-nowrap"><span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">${tx.id}</span></td>
+          <td class="px-gutter-md py-gutter-md whitespace-nowrap"><span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">${tx.time}</span></td>
+          <td class="px-gutter-md py-gutter-md"><span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">${tx.customer}</span></td>
+          <td class="px-gutter-md py-gutter-md max-w-xs"><span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">${tx.items}</span></td>
+          <td class="px-gutter-md py-gutter-md whitespace-nowrap"><span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">${tx.method}</span></td>
+          <td class="px-gutter-md py-gutter-md whitespace-nowrap"><span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">${formatRp(tx.total)}</span></td>
+          <td class="px-gutter-md py-gutter-md whitespace-nowrap">${statusBadge(tx.status)}</td>
+          <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap">
+            <a href="../receipt-detail/RuangKafeReceipt.html" onclick="selectTxForReceipt('${tx.id}')" class="inline-flex items-center gap-1 rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-xs font-label text-label-sm text-light-primary hover:bg-light-surface-container transition-transform active:scale-95" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">receipt_long</span>
+              <span>Detail &amp; Struk</span>
+            </a>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    window.selectTxForReceipt = function(id) {
+      const tx = transactions.find(t => t.id === id);
+      if (tx) {
+        try { sessionStorage.setItem('faizcaffe_selected_tx', JSON.stringify(tx)); } catch (e) {}
+      }
+    };
+
+    window.openTxDetail = function(id) {
+      const tx = transactions.find(t => t.id === id);
+      if (!tx) return;
+      document.getElementById('tx-modal-title').textContent = `Struk Transaksi ${tx.id}`;
+      document.getElementById('tx-modal-meta').textContent = `${tx.time} • ${tx.customer}`;
+      document.getElementById('tx-modal-body').innerHTML = `
+        <div class="flex justify-between"><span class="font-body text-body-sm text-light-on-surface-variant">Item Pesanan</span><span class="font-body text-body-sm text-light-on-surface text-right max-w-[220px]">${tx.items}</span></div>
+        <div class="flex justify-between"><span class="font-body text-body-sm text-light-on-surface-variant">Metode Bayar</span><span class="font-label text-label-sm text-light-on-surface">${tx.method}</span></div>
+        <div class="flex justify-between items-center"><span class="font-body text-body-sm text-light-on-surface-variant">Status</span>${statusBadge(tx.status)}</div>
+        <div class="flex justify-between pt-gutter-sm border-t border-light-outline-variant"><span class="font-headline text-title-md text-light-on-surface">Total Bayar</span><span class="font-mono text-title-lg text-light-primary tabular-nums">${formatRp(tx.total)}</span></div>
+      `;
+      document.getElementById('tx-detail-modal').showModal();
+    };
+
+    function renderAdminMenu() {
+      const body = document.getElementById('admin-menu-body');
+      body.innerHTML = adminMenu.map((m, idx) => `
+        <tr class="hover:bg-light-surface-container-low transition-colors">
+          <td class="px-gutter-md py-gutter-md"><span class="font-title text-body-md font-semibold text-light-on-surface" data-design-text-token="body-md">${m.name}</span></td>
+          <td class="px-gutter-md py-gutter-md"><span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">${m.category}</span></td>
+          <td class="px-gutter-md py-gutter-md"><span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">${formatRp(m.price)}</span></td>
+          <td class="px-gutter-md py-gutter-md">
+            ${m.available
+              ? `<span class="inline-flex items-center rounded-full bg-success-container text-on-success-container px-gutter-sm py-gutter-xs font-label text-label-sm" data-design-text-token="label-sm">Tersedia</span>`
+              : `<span class="inline-flex items-center rounded-full bg-light-error-container text-light-on-error-container px-gutter-sm py-gutter-xs font-label text-label-sm" data-design-text-token="label-sm">Habis</span>`}
+          </td>
+          <td class="px-gutter-md py-gutter-md text-right">
+            <button type="button" onclick="toggleMenuStock(${idx})" class="rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-xs font-label text-label-sm text-light-on-surface hover:bg-light-surface-container active:scale-95" data-design-text-token="label-sm">
+              ${m.available ? 'Tandai Habis' : 'Aktifkan'}
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    window.toggleMenuStock = function(idx) {
+      adminMenu[idx].available = !adminMenu[idx].available;
+      try {
+        const soldOutIds = adminMenu.filter(m => !m.available && m.id).map(m => m.id);
+        localStorage.setItem('faizcaffe_soldout', JSON.stringify(soldOutIds));
+      } catch (e) {}
+      if (window._faizSupabase && adminMenu[idx].id) {
+        window._faizSupabase.from('menus').update({ available: adminMenu[idx].available }).eq('id', adminMenu[idx].id).then(() => {}).catch(() => {});
+      }
+      renderAdminMenu();
+      showAdminToast(`Status ${adminMenu[idx].name} diperbarui`);
+    };
+
+    // Tab switching
+    document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tab = btn.dataset.tab;
+        document.getElementById('tab-overview').hidden = tab !== 'overview';
+        document.getElementById('tab-menu').hidden = tab !== 'menu';
+        document.querySelectorAll('.admin-tab-btn').forEach(b => {
+          const act = b.dataset.tab === tab;
+          b.className = act
+            ? 'admin-tab-btn rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-label text-label-sm transition-transform duration-state-change active:scale-95'
+            : 'admin-tab-btn rounded-full text-light-on-surface-variant hover:text-light-on-surface px-gutter-md py-gutter-xs font-label text-label-sm transition-colors duration-state-change';
+        });
+      });
+    });
+
+    // Filters
+    document.querySelectorAll('.tx-status-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        statusFilter = chip.dataset.status;
+        document.querySelectorAll('.tx-status-chip').forEach(c => {
+          const act = c.dataset.status === statusFilter;
+          c.className = act
+            ? 'tx-status-chip rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-label text-label-sm transition-transform active:scale-95'
+            : 'tx-status-chip rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface px-gutter-md py-gutter-xs font-label text-label-sm hover:bg-light-surface-container transition-colors';
+        });
+        renderTransactions();
+      });
+    });
+
+    document.getElementById('tx-payment-filter').addEventListener('change', (e) => {
+      paymentFilter = e.target.value;
+      renderTransactions();
+    });
+
+    document.getElementById('tx-search').addEventListener('input', (e) => {
+      txSearch = e.target.value.trim().toLowerCase();
+      renderTransactions();
+    });
+
+    document.getElementById('close-tx-modal').addEventListener('click', () => document.getElementById('tx-detail-modal').close());
+    document.getElementById('tx-modal-done').addEventListener('click', () => document.getElementById('tx-detail-modal').close());
+
+    document.getElementById('open-add-menu-btn').addEventListener('click', () => document.getElementById('add-menu-modal').showModal());
+    document.getElementById('close-add-menu').addEventListener('click', () => document.getElementById('add-menu-modal').close());
+    document.getElementById('cancel-add-menu').addEventListener('click', () => document.getElementById('add-menu-modal').close());
+    document.getElementById('add-menu-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('new-menu-name').value.trim();
+      const category = document.getElementById('new-menu-cat').value;
+      const price = Number(document.getElementById('new-menu-price').value);
+      if (name) {
+        adminMenu.unshift({ name, category, price, available: true });
+        renderAdminMenu();
+        document.getElementById('add-menu-form').reset();
+        document.getElementById('add-menu-modal').close();
+        showAdminToast(`Menu "${name}" ditambahkan`);
+      }
+    });
+
+    document.getElementById('export-csv-btn').addEventListener('click', () => {
+      showAdminToast('Laporan transaksi siap diekspor (CSV)');
+    });
+
+    // --- Sound & Incoming Order Notification System ---
+    let soundEnabled = true;
+    let audioCtx = null;
+    let activeBannerOrderId = null;
+    let knownOrderIds = new Set(transactions.map(t => t.id));
+    let notifHistory = [
+      { id: '#RK-2048', text: 'Raka Pratama (Meja 04) • 2x Es Kopi Susu Gula Aren', time: '10:42 WIB', unread: true },
+      { id: '#RK-2047', text: 'Nadia Kusuma (Takeaway) • 1x Ceremonial Matcha Latte', time: '10:35 WIB', unread: true }
+    ];
+
+    function playOrderChime() {
+      if (!soundEnabled) return;
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        if (!audioCtx) audioCtx = new AudioContext();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const notes = [587.33, 880, 1174.66]; // D5 -> A5 -> D6 warm barista bell chime
+        notes.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + i * 0.11);
+          gain.gain.setValueAtTime(0.001, now + i * 0.11);
+          gain.gain.exponentialRampToValueAtTime(0.22, now + i * 0.11 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.45);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.11);
+          osc.stop(now + i * 0.11 + 0.48);
+        });
+      } catch (e) {}
+    }
+
+    function renderNotifList() {
+      const listEl = document.getElementById('notif-list');
+      const badgeEl = document.getElementById('notif-badge');
+      const unreadCount = notifHistory.filter(n => n.unread).length;
+      badgeEl.textContent = unreadCount;
+      badgeEl.hidden = unreadCount === 0;
+
+      if (!notifHistory.length) {
+        listEl.innerHTML = `<p class="font-body text-body-sm text-light-on-surface-variant py-gutter-sm text-center">Belum ada notifikasi baru.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = notifHistory.slice(0, 6).map(n => `
+        <div class="rounded-lg ${n.unread ? 'bg-light-surface-variant/60 border border-light-outline-variant' : 'bg-light-surface-container-low'} p-gutter-sm flex flex-col gap-0.5">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-light-primary tabular-nums">${n.id}</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">${n.time}</span>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface leading-snug">${n.text}</p>
+        </div>
+      `).join('');
+    }
+
+    function triggerIncomingOrderAlert(order) {
+      activeBannerOrderId = order.id;
+      document.getElementById('banner-order-id').textContent = order.id;
+      document.getElementById('banner-order-detail').textContent = `${order.customer} • ${order.items} (${formatRp(order.total)})`;
+      document.getElementById('incoming-order-banner').hidden = false;
+
+      const bellIcon = document.getElementById('notif-bell-icon');
+      bellIcon.classList.remove('animate-bell-ring');
+      void bellIcon.offsetWidth;
+      bellIcon.classList.add('animate-bell-ring');
+
+      notifHistory.unshift({
+        id: order.id,
+        text: `${order.customer} • ${order.items}`,
+        time: order.time,
+        unread: true
+      });
+      renderNotifList();
+      playOrderChime();
+    }
+
+    function syncIncomingOrders() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('ruangkafe_orders') || '[]');
+        let added = false;
+        saved.forEach(o => {
+          if (o && o.id && !knownOrderIds.has(o.id)) {
+            knownOrderIds.add(o.id);
+            transactions.unshift(o);
+            triggerIncomingOrderAlert(o);
+            added = true;
+          }
+        });
+        if (added) {
+          document.getElementById('kpi-total-tx').textContent = `${135 + transactions.length} Pesanan`;
+          renderQueue();
+          renderTransactions();
+        }
+      } catch (e) {}
+    }
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'ruangkafe_orders') syncIncomingOrders();
+    });
+    setInterval(syncIncomingOrders, 3000);
+
+    document.getElementById('sound-toggle-btn').addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById('sound-toggle-btn');
+      const icon = document.getElementById('sound-toggle-icon');
+      const label = document.getElementById('sound-toggle-label');
+      btn.setAttribute('aria-pressed', String(soundEnabled));
+      if (soundEnabled) {
+        btn.className = 'inline-flex items-center gap-gutter-xs rounded-full bg-success-container text-on-success-container px-gutter-md py-gutter-xs font-label text-label-sm transition-transform duration-state-change hover:-translate-y-0.5 active:scale-95';
+        icon.textContent = 'volume_up';
+        label.textContent = 'Suara Aktif';
+        playOrderChime();
+        showAdminToast('Notifikasi suara pesanan diaktifkan');
+      } else {
+        btn.className = 'inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant px-gutter-md py-gutter-xs font-label text-label-sm transition-transform duration-state-change hover:-translate-y-0.5 active:scale-95';
+        icon.textContent = 'volume_off';
+        label.textContent = 'Suara Bisu';
+        showAdminToast('Notifikasi suara dibisukan');
+      }
+    });
+
+    const notifBellBtn = document.getElementById('notif-bell-btn');
+    const notifPopover = document.getElementById('notif-popover');
+    notifBellBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = notifPopover.hidden;
+      notifPopover.hidden = !willOpen;
+      notifBellBtn.setAttribute('aria-expanded', String(willOpen));
+      if (willOpen) {
+        notifHistory.forEach(n => { n.unread = false; });
+        renderNotifList();
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!notifPopover.hidden && !notifPopover.contains(e.target) && e.target !== notifBellBtn) {
+        notifPopover.hidden = true;
+        notifBellBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    function simulateIncomingOrder() {
+      const sampleOrders = [
+        { customer: 'Tari Melati • Meja 05', items: '2x Es Kopi Susu Gula Aren, 1x Classic Butter Croissant', method: 'QRIS', total: 76000 },
+        { customer: 'Hendra Wijaya • Takeaway', items: '1x Iced Americano, 1x Ceremonial Matcha Latte', method: 'E-Wallet', total: 56000 },
+        { customer: 'Salsa Putri • Meja 03', items: '1x Caramel Macchiato, 1x Signature Dark Chocolate', method: 'QRIS', total: 62000 }
+      ];
+      const pick = sampleOrders[Math.floor(Math.random() * sampleOrders.length)];
+      const nextNum = 2049 + transactions.length - INITIAL_TX.length;
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      const newOrder = {
+        id: `#RK-${nextNum}`,
+        time: `${hh}:${mm} WIB`,
+        customer: pick.customer,
+        items: pick.items,
+        method: pick.method,
+        total: pick.total,
+        status: 'Diproses'
+      };
+      knownOrderIds.add(newOrder.id);
+      transactions.unshift(newOrder);
+      document.getElementById('kpi-total-tx').textContent = `${135 + transactions.length} Pesanan`;
+      renderQueue();
+      renderTransactions();
+      triggerIncomingOrderAlert(newOrder);
+      showAdminToast(`Pesanan baru ${newOrder.id} masuk ke antrean!`);
+    }
+
+    document.getElementById('simulate-order-btn').addEventListener('click', simulateIncomingOrder);
+    document.getElementById('test-order-btn').addEventListener('click', () => {
+      notifPopover.hidden = true;
+      simulateIncomingOrder();
+    });
+
+    document.getElementById('banner-dismiss-btn').addEventListener('click', () => {
+      document.getElementById('incoming-order-banner').hidden = true;
+    });
+
+    document.getElementById('banner-process-btn').addEventListener('click', () => {
+      if (activeBannerOrderId) {
+        completeOrder(activeBannerOrderId);
+        document.getElementById('incoming-order-banner').hidden = true;
+      }
+    });
+
+    document.getElementById('admin-lock-btn').addEventListener('click', () => {
+      try { sessionStorage.setItem('faizcaffe_admin_auth', 'locked'); } catch (e) {}
+    });
+
+    try {
+      if (sessionStorage.getItem('faizcaffe_admin_auth') === 'locked') {
+        document.getElementById('admin-lock-overlay').hidden = false;
+      }
+    } catch (e) {}
+
+    document.getElementById('shift-report-btn').addEventListener('click', () => {
+      const qrisTotal = transactions.filter(t => t.method === 'QRIS').reduce((s, t) => s + t.total, 0);
+      const cashTotal = transactions.filter(t => t.method === 'Tunai').reduce((s, t) => s + t.total, 0);
+      const ewTotal = transactions.filter(t => t.method === 'E-Wallet').reduce((s, t) => s + t.total, 0);
+      document.getElementById('shift-qris-total').textContent = formatRp(qrisTotal);
+      document.getElementById('shift-cash-total').textContent = formatRp(cashTotal);
+      document.getElementById('shift-ewallet-total').textContent = formatRp(ewTotal);
+      document.getElementById('shift-drawer-total').textContent = formatRp(300000 + cashTotal);
+      document.getElementById('shift-report-modal').showModal();
+    });
+    document.getElementById('close-shift-modal').addEventListener('click', () => document.getElementById('shift-report-modal').close());
+    document.getElementById('shift-cancel-btn').addEventListener('click', () => document.getElementById('shift-report-modal').close());
+    document.getElementById('shift-confirm-btn').addEventListener('click', () => {
+      document.getElementById('shift-report-modal').close();
+      showAdminToast('Rekap shift tutup kasir berhasil disimpan!');
+    });
+
+    renderNotifList();
+    renderQueue();
+    renderTransactions();
+    renderAdminMenu();
+
+    (function initSupabaseAdmin() {
+      try {
+        if (!window.supabase) return;
+        const sb = window.supabase.createClient('https://vloemoidqnfmvmwrrpdv.supabase.co', 'sb_publishable_opWiIrNBMiAhfIX210Rbxg_JUZXSMVA');
+        window._faizSupabase = sb;
+
+        function mapSbOrder(row) {
+          const dt = row.created_at ? new Date(row.created_at) : new Date();
+          const hh = String(dt.getHours()).padStart(2, '0');
+          const mm = String(dt.getMinutes()).padStart(2, '0');
+          return {
+            id: row.order_code,
+            time: `${hh}:${mm} WIB`,
+            customer: `${row.customer_name} • ${row.table_or_type}`,
+            items: row.items_summary,
+            method: row.payment_method,
+            total: row.total,
+            status: row.status
+          };
+        }
+
+        sb.from('orders').select('*').order('created_at', { ascending: false }).limit(20).then(({ data }) => {
+          if (!data || !data.length) return;
+          let changed = false;
+          data.slice().reverse().forEach(row => {
+            const mapped = mapSbOrder(row);
+            if (mapped.id && !knownOrderIds.has(mapped.id)) {
+              knownOrderIds.add(mapped.id);
+              transactions.unshift(mapped);
+              changed = true;
+            }
+          });
+          if (changed) {
+            document.getElementById('kpi-total-tx').textContent = `${135 + transactions.length} Pesanan`;
+            renderQueue();
+            renderTransactions();
+          }
+        }).catch(() => {});
+
+        sb.from('menus').select('id, available').then(({ data }) => {
+          if (!data) return;
+          data.forEach(row => {
+            const found = adminMenu.find(m => m.id === row.id);
+            if (found) found.available = row.available;
+          });
+          renderAdminMenu();
+        }).catch(() => {});
+
+        sb.channel('admin-realtime')
+          .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'orders' }, (payload) => {
+            if (!payload || !payload.new) return;
+            const mapped = mapSbOrder(payload.new);
+            if (mapped.id && !knownOrderIds.has(mapped.id)) {
+              knownOrderIds.add(mapped.id);
+              transactions.unshift(mapped);
+              document.getElementById('kpi-total-tx').textContent = `${135 + transactions.length} Pesanan`;
+              renderQueue();
+              renderTransactions();
+              triggerIncomingOrderAlert(mapped);
+            }
+          })
+          .subscribe();
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Session Guard Overlay (Active when locked/logged out) -->
+  <div id="admin-lock-overlay" hidden class="fixed inset-0 z-50 bg-light-surface/95 flex items-center justify-center p-gutter-md">
+    <div class="max-w-sm w-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl shadow-xl text-center flex flex-col items-center gap-gutter-md">
+      <div class="w-12 h-12 rounded-full bg-light-error-container text-light-on-error-container flex items-center justify-center">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">lock</span>
+      </div>
+      <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Sesi Admin Terkunci</h2>
+      <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Silakan login terlebih dahulu sebagai admin atau kasir Faiz Caffe untuk mengakses dashboard ini.</p>
+      <a href="../admin-login/FaizCaffeAdminLogin.html" class="w-full inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg hover:bg-light-primary-container transition-transform active:scale-95" data-design-text-token="label-lg">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">login</span>
+        <span>Login Admin</span>
+      </a>
+    </div>
+  </div>
+
+
+</body></html>
