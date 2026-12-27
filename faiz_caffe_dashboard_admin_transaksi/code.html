@@ -1184,7 +1184,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     document.getElementById('cancel-reset-day').addEventListener('click', () => document.getElementById('reset-day-modal').close());
     document.getElementById('confirm-reset-day').addEventListener('click', () => {
       try {
-        localStorage.setItem('faizcaffe_reset_cutoff', new Date().toISOString());
+        const existingHidden = JSON.parse(localStorage.getItem('faizcaffe_hidden_ids') || '[]');
+        const currentIds = transactions.map(t => t.id).filter(Boolean);
+        const merged = Array.from(new Set([...existingHidden, ...currentIds])).slice(-200);
+        localStorage.setItem('faizcaffe_hidden_ids', JSON.stringify(merged));
+        localStorage.removeItem('faizcaffe_reset_cutoff');
         localStorage.removeItem('ruangkafe_orders');
       } catch (e) {}
       transactions = [];
@@ -1211,6 +1215,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (!window.supabase) return;
         const sb = window.supabase.createClient('https://vloemoidqnfmvmwrrpdv.supabase.co', 'sb_publishable_opWiIrNBMiAhfIX210Rbxg_JUZXSMVA');
         window._faizSupabase = sb;
+        let sbErrorNotified = false;
+
+        function getHiddenIds() {
+          try { return new Set(JSON.parse(localStorage.getItem('faizcaffe_hidden_ids') || '[]')); } catch (e) { return new Set(); }
+        }
 
         function mapSbOrder(row) {
           const dt = row.created_at ? new Date(row.created_at) : new Date();
@@ -1230,28 +1239,46 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           };
         }
 
-        let cutoff = '';
-        try { cutoff = localStorage.getItem('faizcaffe_reset_cutoff') || ''; } catch (e) {}
-        let ordersQuery = sb.from('orders').select('*').order('created_at', { ascending: false }).limit(50);
-        if (cutoff) ordersQuery = ordersQuery.gt('created_at', cutoff);
-
-        ordersQuery.then(({ data, error }) => {
-          if (error || !data || !data.length) return;
-          let changed = false;
-          data.slice().reverse().forEach(row => {
-            const mapped = mapSbOrder(row);
-            if (mapped.id && !knownOrderIds.has(mapped.id)) {
-              knownOrderIds.add(mapped.id);
-              transactions.unshift(mapped);
-              changed = true;
+        function fetchSupabaseOrders(isInitial) {
+          sb.from('orders').select('*').order('created_at', { ascending: false }).limit(50).then(({ data, error }) => {
+            if (error) {
+              console.error('Supabase fetch orders error:', error);
+              if (!sbErrorNotified) {
+                sbErrorNotified = true;
+                showAdminToast('Database Supabase belum memberi izin baca pesanan (jalankan SQL GRANT)');
+              }
+              return;
             }
-          });
-          if (changed) {
-            computeAndRenderKPIs();
-            renderQueue();
-            renderTransactions();
-          }
-        }).catch(() => {});
+            sbErrorNotified = false;
+            if (!data || !data.length) return;
+            const hiddenIds = getHiddenIds();
+            let changed = false;
+            data.slice().reverse().forEach(row => {
+              if (!row.order_code || hiddenIds.has(row.order_code)) return;
+              const mapped = mapSbOrder(row);
+              if (!knownOrderIds.has(mapped.id)) {
+                knownOrderIds.add(mapped.id);
+                transactions.unshift(mapped);
+                if (!isInitial) triggerIncomingOrderAlert(mapped);
+                changed = true;
+              } else {
+                const existingTx = transactions.find(t => t.id === mapped.id);
+                if (existingTx && existingTx.status !== mapped.status) {
+                  existingTx.status = mapped.status;
+                  changed = true;
+                }
+              }
+            });
+            if (changed) {
+              computeAndRenderKPIs();
+              renderQueue();
+              renderTransactions();
+            }
+          }).catch(() => {});
+        }
+
+        fetchSupabaseOrders(true);
+        setInterval(() => fetchSupabaseOrders(false), 5000);
 
         sb.from('menus').select('id, available').then(({ data }) => {
           if (!data) return;
@@ -1265,6 +1292,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         sb.channel('admin-realtime')
           .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'orders' }, (payload) => {
             if (!payload || !payload.new) return;
+            const hiddenIds = getHiddenIds();
+            if (hiddenIds.has(payload.new.order_code)) return;
             const mapped = mapSbOrder(payload.new);
             if (mapped.id && !knownOrderIds.has(mapped.id)) {
               knownOrderIds.add(mapped.id);
