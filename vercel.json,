@@ -1,0 +1,9 @@
+{
+  "rewrites": [
+    { "source": "/", "destination": "/faiz_caffe_web_penjual_pemesanan/code.html" },
+    { "source": "/mobile", "destination": "/faiz_caffe_pemesanan_mobile/code.html" },
+    { "source": "/admin", "destination": "/faiz_caffe_login_admin_kasir/code.html" },
+    { "source": "/dashboard", "destination": "/faiz_caffe_dashboard_admin_transaksi/code.html" },
+    { "source": "/struk", "destination": "/faiz_caffe_detail_cetak_struk_transaksi/code.html" }
+  ]
+}
