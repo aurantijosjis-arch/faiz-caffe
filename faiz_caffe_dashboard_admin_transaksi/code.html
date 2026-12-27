@@ -246,6 +246,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span>Tutup Kasir</span>
           </button>
 
+          <button type="button" id="reset-day-btn" class="inline-flex items-center gap-gutter-xs rounded-full bg-warning-container text-on-warning-container border border-light-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm transition-transform duration-state-change hover:-translate-y-0.5 active:scale-95" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">restart_alt</span>
+            <span>Reset Harian</span>
+          </button>
+
           <button type="button" id="export-csv-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant px-gutter-md py-gutter-xs transition-transform duration-state-change hover:-translate-y-0.5 hover:bg-light-surface-container-low active:scale-95">
             <span class="material-symbols-outlined text-body-lg" aria-hidden="true">download</span>
             <span class="font-label text-label-sm" data-design-text-token="label-sm">Ekspor CSV</span>
@@ -295,11 +300,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm">
             <header class="flex items-center justify-between gap-gutter-sm">
               <h2 class="font-headline text-title-md text-light-on-surface-variant" data-design-text-token="title-md">Pendapatan Hari Ini</h2>
-              <span class="font-label text-label-sm text-on-success-container bg-success-container px-gutter-sm py-gutter-xs rounded-full tabular-nums" data-design-text-token="label-sm">+14.2%</span>
+              <span id="kpi-revenue-badge" class="font-label text-label-sm text-on-success-container bg-success-container px-gutter-sm py-gutter-xs rounded-full tabular-nums" data-design-text-token="label-sm">Live</span>
             </header>
             <div>
-              <p class="font-mono text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">Rp 4.850.000</p>
-              <p class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs" data-design-text-token="body-sm">Dibanding Rp 4.245.000 kemarin</p>
+              <p id="kpi-revenue" class="font-mono text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">Rp 0</p>
+              <p id="kpi-revenue-sub" class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs" data-design-text-token="body-sm">Menunggu transaksi masuk</p>
             </div>
           </article>
 
@@ -309,8 +314,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">receipt_long</span>
             </header>
             <div>
-              <p class="font-mono text-headline-md text-light-on-surface tabular-nums" id="kpi-total-tx" data-design-text-token="headline-md">142 Pesanan</p>
-              <p class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs" data-design-text-token="body-sm">138 selesai • 4 sedang diproses</p>
+              <p class="font-mono text-headline-md text-light-on-surface tabular-nums" id="kpi-total-tx" data-design-text-token="headline-md">0 Pesanan</p>
+              <p id="kpi-tx-sub" class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs" data-design-text-token="body-sm">0 selesai • 0 sedang diproses</p>
             </div>
           </article>
 
@@ -320,19 +325,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">local_fire_department</span>
             </header>
             <div>
-              <p class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Es Kopi Gula Aren</p>
-              <p class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs tabular-nums" data-design-text-token="body-sm">58 gelas terjual hari ini</p>
+              <p id="kpi-top-menu" class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">-</p>
+              <p id="kpi-top-menu-sub" class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs tabular-nums" data-design-text-token="body-sm">Belum ada penjualan</p>
             </div>
           </article>
 
           <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm">
             <header class="flex items-center justify-between gap-gutter-sm">
               <h2 class="font-headline text-title-md text-light-on-surface-variant" data-design-text-token="title-md">Rata-rata Keranjang</h2>
-              <span class="font-label text-label-sm text-light-secondary bg-light-surface-container px-gutter-sm py-gutter-xs rounded-full" data-design-text-token="label-sm">QRIS 68%</span>
+              <span id="kpi-avg-badge" class="font-label text-label-sm text-light-secondary bg-light-surface-container px-gutter-sm py-gutter-xs rounded-full" data-design-text-token="label-sm">QRIS 0%</span>
             </header>
             <div>
-              <p class="font-mono text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">Rp 34.150</p>
-              <p class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs" data-design-text-token="body-sm">Tunai 22% • E-Wallet 10%</p>
+              <p id="kpi-avg-cart" class="font-mono text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">Rp 0</p>
+              <p id="kpi-avg-sub" class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs" data-design-text-token="body-sm">Tunai 0% • E-Wallet 0%</p>
             </div>
           </article>
         </section>
@@ -585,6 +590,31 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </footer>
   </dialog>
 
+  <!-- Reset Harian Confirmation Modal -->
+  <dialog id="reset-day-modal" aria-labelledby="reset-day-title" class="rounded-xl bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant p-gutter-lg shadow-xl max-w-md w-full backdrop:bg-light-inverse-surface/40">
+    <header class="flex items-start justify-between gap-gutter-md mb-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-10 h-10 rounded-full bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">restart_alt</span>
+        </div>
+        <div>
+          <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">GANTI HARI / SHIFT BARU</span>
+          <h2 id="reset-day-title" class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Reset Pesanan Harian?</h2>
+        </div>
+      </div>
+      <button type="button" id="close-reset-day" aria-label="Tutup dialog" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container">
+        <span class="material-symbols-outlined text-title-md">close</span>
+      </button>
+    </header>
+    <p class="font-body text-body-sm text-light-on-surface-variant py-gutter-sm border-y border-light-outline-variant" data-design-text-token="body-sm">
+      Pesanan dari hari sebelumnya akan dibersihkan dari tampilan kasir agar hitungan hari ini mulai dari <strong>Rp 0</strong>. Riwayat lama tetap tersimpan aman di database, dan pesanan baru dari pembeli akan langsung masuk seperti biasa.
+    </p>
+    <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-md mt-gutter-sm">
+      <button type="button" id="cancel-reset-day" class="rounded-full border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-xs font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Batal</button>
+      <button type="button" id="confirm-reset-day" class="rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-xs font-label text-label-sm hover:bg-light-primary-container transition-transform active:scale-95" data-design-text-token="label-sm">Ya, Reset Hari Ini</button>
+    </footer>
+  </dialog>
+
   <!-- Add Menu Modal -->
   <dialog id="add-menu-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="add-menu-title" class="rounded-xl bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant p-gutter-lg shadow-xl max-w-md w-full backdrop:bg-light-inverse-surface/40">
     <header class="flex items-start justify-between gap-gutter-md mb-gutter-md">
@@ -629,21 +659,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
 
   <script>
-    const INITIAL_TX = [
-      { id: '#RK-2048', time: '10:42 WIB', customer: 'Raka Pratama • Meja 04', items: '2x Es Kopi Susu Gula Aren, 1x Classic Butter Croissant', method: 'QRIS', total: 76000, status: 'Diproses' },
-      { id: '#RK-2047', time: '10:35 WIB', customer: 'Nadia Kusuma • Takeaway', items: '1x Ceremonial Matcha Latte, 1x Iced Americano', method: 'E-Wallet', total: 56000, status: 'Diproses' },
-      { id: '#RK-2046', time: '10:18 WIB', customer: 'Dimas Wijaya • Meja 02', items: '2x Caffe Latte, 1x Signature Dark Chocolate', method: 'QRIS', total: 86000, status: 'Selesai' },
-      { id: '#RK-2045', time: '09:54 WIB', customer: 'Siti Rahma • Meja 07', items: '1x Caramel Macchiato, 2x Classic Butter Croissant', method: 'Tunai', total: 82000, status: 'Selesai' },
-      { id: '#RK-2044', time: '09:30 WIB', customer: 'Bima Santoso • Takeaway', items: '3x Iced Americano', method: 'QRIS', total: 72000, status: 'Selesai' },
-      { id: '#RK-2043', time: '09:12 WIB', customer: 'Ayu Lestari • Meja 01', items: '1x Iced Lychee Tea, 1x Es Kopi Susu Gula Aren', method: 'E-Wallet', total: 51000, status: 'Dibatalkan' },
-      { id: '#RK-2042', time: '08:45 WIB', customer: 'Fajar Nugroho • Takeaway', items: '2x Caffe Latte', method: 'Tunai', total: 58000, status: 'Selesai' }
-    ];
+    const INITIAL_TX = [];
 
-    let transactions = [...INITIAL_TX];
-    try {
-      const saved = JSON.parse(localStorage.getItem('ruangkafe_orders') || '[]');
-      if (saved.length) transactions = [...saved, ...INITIAL_TX];
-    } catch (e) {}
+    let transactions = [];
 
     let adminMenu = [
       { id: 'kopi-aren', name: 'Es Kopi Susu Gula Aren', category: 'Coffee', price: 26000, available: true },
@@ -667,7 +685,50 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     let paymentFilter = 'Semua';
     let txSearch = '';
 
-    const formatRp = (n) => 'Rp ' + n.toLocaleString('id-ID');
+    const formatRp = (n) => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+
+    function computeAndRenderKPIs() {
+      const validTx = transactions.filter(t => t.status !== 'Dibatalkan');
+      const totalRev = validTx.reduce((s, t) => s + Number(t.total || 0), 0);
+      const doneCount = transactions.filter(t => t.status === 'Selesai').length;
+      const procCount = transactions.filter(t => t.status === 'Diproses').length;
+      const avgCart = validTx.length ? Math.round(totalRev / validTx.length) : 0;
+
+      const qrisCount = validTx.filter(t => t.method === 'QRIS').length;
+      const tunaiCount = validTx.filter(t => t.method === 'Tunai').length;
+      const ewCount = validTx.filter(t => t.method === 'E-Wallet').length;
+      const totalMethod = validTx.length || 1;
+      const qrisPct = validTx.length ? Math.round((qrisCount / totalMethod) * 100) : 0;
+      const tunaiPct = validTx.length ? Math.round((tunaiCount / totalMethod) * 100) : 0;
+      const ewPct = validTx.length ? Math.max(0, 100 - qrisPct - tunaiPct) : 0;
+
+      const menuCounts = {};
+      validTx.forEach(tx => {
+        String(tx.items || '').split(',').forEach(part => {
+          const m = part.trim().match(/^(\d+)x\s+(.+)$/i);
+          if (m) {
+            const qty = parseInt(m[1], 10) || 1;
+            const name = m[2].trim();
+            menuCounts[name] = (menuCounts[name] || 0) + qty;
+          }
+        });
+      });
+      let topName = '-';
+      let topQty = 0;
+      Object.entries(menuCounts).forEach(([name, qty]) => {
+        if (qty > topQty) { topQty = qty; topName = name; }
+      });
+
+      document.getElementById('kpi-revenue').textContent = formatRp(totalRev);
+      document.getElementById('kpi-revenue-sub').textContent = validTx.length ? `${validTx.length} transaksi tercatat` : 'Menunggu transaksi masuk';
+      document.getElementById('kpi-total-tx').textContent = `${transactions.length} Pesanan`;
+      document.getElementById('kpi-tx-sub').textContent = `${doneCount} selesai • ${procCount} sedang diproses`;
+      document.getElementById('kpi-top-menu').textContent = topName;
+      document.getElementById('kpi-top-menu-sub').textContent = topQty ? `${topQty} item terjual` : 'Belum ada penjualan';
+      document.getElementById('kpi-avg-cart').textContent = formatRp(avgCart);
+      document.getElementById('kpi-avg-badge').textContent = `QRIS ${qrisPct}%`;
+      document.getElementById('kpi-avg-sub').textContent = `Tunai ${tunaiPct}% • E-Wallet ${ewPct}%`;
+    }
 
     function showAdminToast(msg) {
       const t = document.getElementById('admin-toast');
@@ -690,7 +751,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       if (!active.length) {
         queueEl.innerHTML = `<div class="rounded-lg bg-light-surface-container-low p-gutter-md text-center">
-          <p class="font-body text-body-sm text-light-on-surface-variant">Semua pesanan sudah diselesaikan!</p>
+          <p class="font-body text-body-sm text-light-on-surface-variant">Belum ada antrean pesanan aktif.</p>
         </div>`;
         return;
       }
@@ -718,6 +779,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (window._faizSupabase) {
           window._faizSupabase.from('orders').update({ status: 'Selesai' }).eq('order_code', id).then(() => {}).catch(() => {});
         }
+        computeAndRenderKPIs();
         renderQueue();
         renderTransactions();
         showAdminToast(`Pesanan ${id} ditandai selesai`);
@@ -734,7 +796,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
 
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="8" class="px-gutter-md py-gutter-lg text-center font-body text-body-sm text-light-on-surface-variant">Tidak ada transaksi yang sesuai filter.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" class="px-gutter-md py-gutter-lg text-center font-body text-body-sm text-light-on-surface-variant">${transactions.length ? 'Tidak ada transaksi yang sesuai filter.' : 'Belum ada transaksi masuk. Pesanan dari pelanggan akan muncul otomatis di sini.'}</td></tr>`;
         return;
       }
 
@@ -760,7 +822,32 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     window.selectTxForReceipt = function(id) {
       const tx = transactions.find(t => t.id === id);
       if (tx) {
-        try { sessionStorage.setItem('faizcaffe_selected_tx', JSON.stringify(tx)); } catch (e) {}
+        const parts = String(tx.customer || '').split('•');
+        const custName = (parts[0] || 'Pelanggan').trim();
+        const tableOrType = (parts[1] || 'Dine-in').trim();
+        const subtotal = tx.subtotal || Math.round((tx.total || 0) / 1.1);
+        const pb1 = tx.pb1 !== undefined ? tx.pb1 : ((tx.total || 0) - subtotal);
+        let parsedItems = Array.isArray(tx.itemsJson) && tx.itemsJson.length ? tx.itemsJson : [];
+        if (!parsedItems.length && tx.items) {
+          parsedItems = String(tx.items).split(',').map(p => {
+            const m = p.trim().match(/^(\d+)x\s+(.+)$/i);
+            return { qty: m ? parseInt(m[1], 10) : 1, name: m ? m[2].trim() : p.trim(), opts: '', lineTotal: 0 };
+          });
+        }
+        try {
+          sessionStorage.setItem('faizcaffe_selected_tx', JSON.stringify({
+            id: tx.id,
+            time: tx.time,
+            customer: custName,
+            tableOrType: tableOrType,
+            method: tx.method,
+            status: tx.status,
+            subtotal: subtotal,
+            pb1: pb1,
+            total: tx.total,
+            items: parsedItems
+          }));
+        } catch (e) {}
       }
     };
 
@@ -880,10 +967,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     let audioCtx = null;
     let activeBannerOrderId = null;
     let knownOrderIds = new Set(transactions.map(t => t.id));
-    let notifHistory = [
-      { id: '#RK-2048', text: 'Raka Pratama (Meja 04) • 2x Es Kopi Susu Gula Aren', time: '10:42 WIB', unread: true },
-      { id: '#RK-2047', text: 'Nadia Kusuma (Takeaway) • 1x Ceremonial Matcha Latte', time: '10:35 WIB', unread: true }
-    ];
+    let notifHistory = [];
 
     function playOrderChime() {
       if (!soundEnabled) return;
@@ -968,7 +1052,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           }
         });
         if (added) {
-          document.getElementById('kpi-total-tx').textContent = `${135 + transactions.length} Pesanan`;
+          computeAndRenderKPIs();
           renderQueue();
           renderTransactions();
         }
@@ -1027,12 +1111,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         { customer: 'Salsa Putri • Meja 03', items: '1x Caramel Macchiato, 1x Signature Dark Chocolate', method: 'QRIS', total: 62000 }
       ];
       const pick = sampleOrders[Math.floor(Math.random() * sampleOrders.length)];
-      const nextNum = 2049 + transactions.length - INITIAL_TX.length;
+      const nextNum = 1001 + transactions.length;
       const now = new Date();
       const hh = String(now.getHours()).padStart(2, '0');
       const mm = String(now.getMinutes()).padStart(2, '0');
       const newOrder = {
-        id: `#RK-${nextNum}`,
+        id: `#FC-TEST-${nextNum}`,
         time: `${hh}:${mm} WIB`,
         customer: pick.customer,
         items: pick.items,
@@ -1042,11 +1126,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       };
       knownOrderIds.add(newOrder.id);
       transactions.unshift(newOrder);
-      document.getElementById('kpi-total-tx').textContent = `${135 + transactions.length} Pesanan`;
+      computeAndRenderKPIs();
       renderQueue();
       renderTransactions();
       triggerIncomingOrderAlert(newOrder);
-      showAdminToast(`Pesanan baru ${newOrder.id} masuk ke antrean!`);
+      showAdminToast(`Pesanan simulasi ${newOrder.id} masuk ke antrean!`);
     }
 
     document.getElementById('simulate-order-btn').addEventListener('click', simulateIncomingOrder);
@@ -1093,6 +1177,30 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       showAdminToast('Rekap shift tutup kasir berhasil disimpan!');
     });
 
+    document.getElementById('reset-day-btn').addEventListener('click', () => {
+      document.getElementById('reset-day-modal').showModal();
+    });
+    document.getElementById('close-reset-day').addEventListener('click', () => document.getElementById('reset-day-modal').close());
+    document.getElementById('cancel-reset-day').addEventListener('click', () => document.getElementById('reset-day-modal').close());
+    document.getElementById('confirm-reset-day').addEventListener('click', () => {
+      try {
+        localStorage.setItem('faizcaffe_reset_cutoff', new Date().toISOString());
+        localStorage.removeItem('ruangkafe_orders');
+      } catch (e) {}
+      transactions = [];
+      knownOrderIds.clear();
+      notifHistory = [];
+      activeBannerOrderId = null;
+      document.getElementById('incoming-order-banner').hidden = true;
+      computeAndRenderKPIs();
+      renderNotifList();
+      renderQueue();
+      renderTransactions();
+      document.getElementById('reset-day-modal').close();
+      showAdminToast('Pesanan hari sebelumnya di-reset. Siap terima pesanan baru!');
+    });
+
+    computeAndRenderKPIs();
     renderNotifList();
     renderQueue();
     renderTransactions();
@@ -1111,16 +1219,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           return {
             id: row.order_code,
             time: `${hh}:${mm} WIB`,
-            customer: `${row.customer_name} • ${row.table_or_type}`,
-            items: row.items_summary,
-            method: row.payment_method,
-            total: row.total,
-            status: row.status
+            customer: `${row.customer_name || 'Pelanggan'} • ${row.table_or_type || 'Dine-in'}`,
+            items: row.items_summary || '',
+            itemsJson: Array.isArray(row.items_json) ? row.items_json : [],
+            method: row.payment_method || 'QRIS',
+            subtotal: row.subtotal,
+            pb1: row.pb1,
+            total: Number(row.total || 0),
+            status: row.status || 'Diproses'
           };
         }
 
-        sb.from('orders').select('*').order('created_at', { ascending: false }).limit(20).then(({ data }) => {
-          if (!data || !data.length) return;
+        let cutoff = '';
+        try { cutoff = localStorage.getItem('faizcaffe_reset_cutoff') || ''; } catch (e) {}
+        let ordersQuery = sb.from('orders').select('*').order('created_at', { ascending: false }).limit(50);
+        if (cutoff) ordersQuery = ordersQuery.gt('created_at', cutoff);
+
+        ordersQuery.then(({ data, error }) => {
+          if (error || !data || !data.length) return;
           let changed = false;
           data.slice().reverse().forEach(row => {
             const mapped = mapSbOrder(row);
@@ -1131,7 +1247,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             }
           });
           if (changed) {
-            document.getElementById('kpi-total-tx').textContent = `${135 + transactions.length} Pesanan`;
+            computeAndRenderKPIs();
             renderQueue();
             renderTransactions();
           }
@@ -1153,10 +1269,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             if (mapped.id && !knownOrderIds.has(mapped.id)) {
               knownOrderIds.add(mapped.id);
               transactions.unshift(mapped);
-              document.getElementById('kpi-total-tx').textContent = `${135 + transactions.length} Pesanan`;
+              computeAndRenderKPIs();
               renderQueue();
               renderTransactions();
               triggerIncomingOrderAlert(mapped);
+            }
+          })
+          .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'orders' }, (payload) => {
+            if (!payload || !payload.new) return;
+            const tx = transactions.find(t => t.id === payload.new.order_code);
+            if (tx && payload.new.status) {
+              tx.status = payload.new.status;
+              computeAndRenderKPIs();
+              renderQueue();
+              renderTransactions();
             }
           })
           .subscribe();

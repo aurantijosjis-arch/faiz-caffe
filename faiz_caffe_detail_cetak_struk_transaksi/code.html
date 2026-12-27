@@ -460,7 +460,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     (function loadLatestReceipt() {
       try {
-        const raw = localStorage.getItem('faizcaffe_latest_receipt');
+        const raw = sessionStorage.getItem('faizcaffe_selected_tx') || localStorage.getItem('faizcaffe_latest_receipt');
         if (!raw) return;
         const r = JSON.parse(raw);
         if (!r || !r.id || !Array.isArray(r.items) || !r.items.length) return;
