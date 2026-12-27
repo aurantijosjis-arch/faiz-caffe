@@ -185,8 +185,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
       <div class="max-w-[1440px] mx-auto px-gutter-md sm:px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
         <div class="flex items-center gap-gutter-sm">
-          <div class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shadow-sm">
-            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;">local_cafe</span>
+          <div class="w-10 h-10 rounded-xl shadow-sm overflow-hidden">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full" aria-hidden="true">
+              <defs><linearGradient id="faizAdminGrad" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#92400E"></stop><stop offset="100%" stop-color="#531F00"></stop></linearGradient></defs>
+              <rect width="40" height="40" rx="12" fill="url(#faizAdminGrad)"></rect>
+              <rect x="2.5" y="2.5" width="35" height="35" rx="9.5" stroke="#F9DDD1" stroke-opacity="0.35" stroke-width="1"></rect>
+              <path d="M15.5 13C15.5 11.2 17 10.2 17 8.5" stroke="#F9DDD1" stroke-width="1.8" stroke-linecap="round"></path>
+              <path d="M20 12.5C20 10.5 21.6 9.5 21.6 7.5" stroke="#FDF9E9" stroke-width="1.8" stroke-linecap="round"></path>
+              <path d="M24.5 13C24.5 11.2 26 10.2 26 8.5" stroke="#F9DDD1" stroke-width="1.8" stroke-linecap="round"></path>
+              <path d="M11.5 16.5H26.5V22.5C26.5 26.6421 23.1421 30 19 30C14.8579 30 11.5 26.6421 11.5 22.5V16.5Z" fill="#FDF9E9"></path>
+              <path d="M26.5 18.5H28.5C30.1569 18.5 31.5 19.8431 31.5 21.5C31.5 23.1569 30.1569 24.5 28.5 24.5H26.2" stroke="#FDF9E9" stroke-width="2" stroke-linecap="round"></path>
+              <ellipse cx="19" cy="22.8" rx="2.4" ry="3.2" transform="rotate(-20 19 22.8)" fill="#712C00"></ellipse>
+              <path d="M18.2 20.1C19.2 21.8 18.8 23.6 19.8 25.4" stroke="#FDF9E9" stroke-width="1.1" stroke-linecap="round"></path>
+              <path d="M10.5 32.5H27.5" stroke="#F9DDD1" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
           </div>
           <div class="flex flex-col">
             <span class="font-headline text-title-lg text-light-on-surface leading-none" data-design-text-token="title-lg">Faiz Caffe</span>
