@@ -167,13 +167,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
     .animate-fade-up { animation: fadeSlideUp 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards; }
     @media print {
-      @page { margin: 8mm; }
-      body { background: #ffffff !important; color: #000000 !important; }
+      @page { size: auto; margin: 6mm; }
+      html, body { height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; background: #ffffff !important; color: #000000 !important; }
+      .min-h-screen, main, .print-grid, .print-aside, .print-card, .print-sheet-wrap {
+        display: block !important; min-height: 0 !important; height: auto !important;
+        padding: 0 !important; margin: 0 !important; border: none !important;
+        box-shadow: none !important; background: transparent !important; width: 100% !important;
+      }
       .no-print { display: none !important; }
-      main { padding: 0 !important; max-width: 100% !important; }
-      .print-grid { display: block !important; }
-      .print-aside { width: 100% !important; }
-      .print-card { background: transparent !important; border: none !important; padding: 0 !important; box-shadow: none !important; }
       #receipt-paper {
         border: 1px dashed #999999 !important;
         box-shadow: none !important;
@@ -182,8 +183,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         margin: 0 auto !important;
       }
       #receipt-paper.paper-58 { width: 58mm !important; max-width: 58mm !important; padding: 4mm !important; }
-      #receipt-paper.paper-80 { width: 80mm !important; max-width: 80mm !important; padding: 6mm !important; }
-      #receipt-paper.paper-a4 { width: 100% !important; max-width: 110mm !important; padding: 10mm !important; }
+      #receipt-paper.paper-80 { width: 80mm !important; max-width: 80mm !important; padding: 5mm !important; }
+      #receipt-paper.paper-a4 { width: 92mm !important; max-width: 92mm !important; padding: 6mm !important; }
     }
   </style>
 </head>
@@ -334,7 +335,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </header>
 
             <!-- Receipt Sheet -->
-            <div class="flex justify-center py-gutter-sm">
+            <div class="print-sheet-wrap flex justify-center py-gutter-sm">
               <div id="receipt-paper" class="paper-a4 w-full max-w-[380px] rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm font-mono text-light-on-surface flex flex-col gap-gutter-sm transition-transform duration-card-hover">
                 <div class="text-center flex flex-col gap-gutter-xs pb-gutter-sm border-b border-dashed border-light-outline-variant">
                   <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">FAIZ CAFFE</span>
@@ -477,10 +478,70 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     function triggerPrint() {
       const idLabel = activeReceipt ? activeReceipt.id : '#RK-2048';
       showToast(`Menyiapkan cetak struk ${idLabel}...`);
+      const paper = document.getElementById('receipt-paper');
+      if (!paper) return;
+      const widthCss = paper.classList.contains('paper-58')
+        ? '56mm'
+        : paper.classList.contains('paper-80')
+          ? '78mm'
+          : '90mm';
       try {
-        setTimeout(() => { window.print(); }, 120);
+        let frame = document.getElementById('receipt-print-frame');
+        if (frame) frame.remove();
+        frame = document.createElement('iframe');
+        frame.id = 'receipt-print-frame';
+        frame.style.position = 'fixed';
+        frame.style.right = '0';
+        frame.style.bottom = '0';
+        frame.style.width = '0';
+        frame.style.height = '0';
+        frame.style.border = '0';
+        document.body.appendChild(frame);
+
+        const doc = frame.contentWindow.document;
+        doc.open();
+        doc.write(`<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Struk ${idLabel}</title>
+<style>
+  @page { size: auto; margin: 6mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; color: #000; font-family: 'Courier New', Courier, monospace; }
+  .print-wrap { display: flex; justify-content: center; width: 100%; }
+  .receipt-box { width: ${widthCss}; border: 1px dashed #888; padding: 5mm; display: flex; flex-direction: column; gap: 8px; }
+  .flex { display: flex; }
+  .flex-col { flex-direction: column; }
+  .justify-between { justify-content: space-between; gap: 8px; }
+  .text-center { text-align: center; }
+  .gap-gutter-xs { gap: 3px; }
+  .gap-gutter-sm { gap: 6px; }
+  .pb-gutter-sm { padding-bottom: 8px; }
+  .pt-gutter-xs { padding-top: 4px; }
+  .border-b { border-bottom: 1px dashed #888; }
+  .font-bold { font-weight: 700; }
+  .font-headline { font-family: Arial, Helvetica, sans-serif; font-weight: 700; font-size: 16px; letter-spacing: 0.4px; }
+  .text-mono-sm { font-size: 11.5px; line-height: 1.35; }
+  .text-mono-md { font-size: 13.5px; font-weight: 700; }
+  .tabular-nums { font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+  <div class="print-wrap">
+    <div class="receipt-box">${paper.innerHTML}</div>
+  </div>
+</body>
+</html>`);
+        doc.close();
+        setTimeout(() => {
+          frame.contentWindow.focus();
+          frame.contentWindow.print();
+        }, 120);
       } catch (e) {
-        showToast('Gunakan Ctrl+P / menu Cetak pada browser Anda');
+        try { window.print(); } catch (err) {
+          showToast('Gunakan Ctrl+P / menu Cetak pada browser Anda');
+        }
       }
     }
 
