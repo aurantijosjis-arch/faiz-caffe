@@ -167,27 +167,37 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
     .animate-fade-up { animation: fadeSlideUp 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards; }
     @media print {
-      @page { size: auto; margin: 6mm; }
-      html, body { height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; background: #ffffff !important; color: #000000 !important; }
-      .min-h-screen { min-height: 0 !important; height: auto !important; display: block !important; }
+      @page { size: auto; margin: 5mm; }
+      html, body {
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 0 !important;
+        max-height: 100% !important;
+        overflow: hidden !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      body * { visibility: hidden !important; }
       .no-print { display: none !important; }
-      main { padding: 0 !important; margin: 0 !important; max-width: 100% !important; flex: none !important; }
-      .print-grid { display: block !important; }
-      .print-aside { width: 100% !important; }
-      .print-card { background: transparent !important; border: none !important; padding: 0 !important; box-shadow: none !important; gap: 0 !important; }
-      .print-sheet-wrap { padding: 0 !important; }
+      #receipt-paper, #receipt-paper * { visibility: visible !important; }
       #receipt-paper {
+        position: fixed !important;
+        top: 0 !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
         border: 1px dashed #999999 !important;
         box-shadow: none !important;
         background: #ffffff !important;
         color: #000000 !important;
-        margin: 0 auto !important;
+        margin: 0 !important;
         break-inside: avoid !important;
         page-break-inside: avoid !important;
       }
       #receipt-paper.paper-58 { width: 58mm !important; max-width: 58mm !important; padding: 4mm !important; }
       #receipt-paper.paper-80 { width: 80mm !important; max-width: 80mm !important; padding: 5mm !important; }
-      #receipt-paper.paper-a4 { width: 100% !important; max-width: 105mm !important; padding: 6mm !important; }
+      #receipt-paper.paper-a4 { width: 95mm !important; max-width: 95mm !important; padding: 6mm !important; }
     }
   </style>
 </head>
