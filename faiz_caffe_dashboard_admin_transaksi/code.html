@@ -221,6 +221,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span id="sound-toggle-label">Suara Aktif</span>
           </button>
 
+          <div class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-xs">
+            <button type="button" id="lofi-toggle-btn" aria-pressed="false" title="Putar atau jeda lagu santai kafe" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface px-gutter-sm py-0.5 font-label text-label-sm hover:bg-light-surface-container transition-transform duration-state-change active:scale-95" data-design-text-token="label-sm">
+              <span id="lofi-toggle-icon" class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">music_note</span>
+              <span id="lofi-toggle-label">Lagu Santai</span>
+            </button>
+            <span class="material-symbols-outlined text-body-md text-light-on-surface-variant ml-0.5" aria-hidden="true">tune</span>
+            <input type="range" id="bgm-volume-slider" min="0" max="100" value="55" aria-label="Atur volume lagu santai" class="w-20 h-1.5 accent-light-primary cursor-pointer">
+            <span id="bgm-volume-label" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums w-8 text-right" data-design-text-token="mono-sm">55%</span>
+          </div>
+
           <div class="relative">
             <button type="button" id="notif-bell-btn" aria-label="Notifikasi pesanan masuk" aria-expanded="false" class="relative inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container transition-transform duration-state-change active:scale-95">
               <span id="notif-bell-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
@@ -969,31 +979,182 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     let knownOrderIds = new Set(transactions.map(t => t.id));
     let notifHistory = [];
 
+    let bgmPlaying = false;
+    let bgmMasterGain = null;
+    let bgmLoopTimer = null;
+    let bgmStep = 0;
+    let bgmVolumePct = 55;
+    try {
+      const savedVol = localStorage.getItem('faizcaffe_bgm_volume');
+      if (savedVol !== null && !isNaN(Number(savedVol))) {
+        bgmVolumePct = Math.max(0, Math.min(100, Number(savedVol)));
+      }
+    } catch (e) {}
+
+    function ensureAudioContext() {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) return null;
+      if (!audioCtx) audioCtx = new AudioContext();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      if (!bgmMasterGain) {
+        bgmMasterGain = audioCtx.createGain();
+        bgmMasterGain.gain.setValueAtTime((bgmVolumePct / 100) * 0.35, audioCtx.currentTime);
+        bgmMasterGain.connect(audioCtx.destination);
+      }
+      return audioCtx;
+    }
+
+    // Auto-unlock audio on first admin interaction so incoming order alerts work seamlessly
+    ['click', 'keydown'].forEach(evt => {
+      document.addEventListener(evt, () => { try { ensureAudioContext(); } catch (e) {} }, { once: true });
+    });
+
+    function speakIncomingOrder() {
+      try {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance('Pesanan masuk');
+        utter.lang = 'id-ID';
+        utter.rate = 0.96;
+        utter.pitch = 1.05;
+        utter.volume = 1;
+        const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+        const idVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('id'));
+        if (idVoice) utter.voice = idVoice;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
     function playOrderChime() {
       if (!soundEnabled) return;
       try {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContext) return;
-        if (!audioCtx) audioCtx = new AudioContext();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const ctx = ensureAudioContext();
+        if (ctx) {
+          const now = ctx.currentTime;
+          // Duck relaxing cafe music briefly so voice alert is crystal clear
+          if (bgmPlaying && bgmMasterGain) {
+            const targetVol = (bgmVolumePct / 100) * 0.35;
+            bgmMasterGain.gain.cancelScheduledValues(now);
+            bgmMasterGain.gain.setValueAtTime(bgmMasterGain.gain.value, now);
+            bgmMasterGain.gain.linearRampToValueAtTime(targetVol * 0.18, now + 0.08);
+            bgmMasterGain.gain.linearRampToValueAtTime(targetVol, now + 2.3);
+          }
 
-        const now = audioCtx.currentTime;
-        const notes = [587.33, 880, 1174.66]; // D5 -> A5 -> D6 warm barista bell chime
-        notes.forEach((freq, i) => {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(freq, now + i * 0.11);
-          gain.gain.setValueAtTime(0.001, now + i * 0.11);
-          gain.gain.exponentialRampToValueAtTime(0.22, now + i * 0.11 + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.45);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(now + i * 0.11);
-          osc.stop(now + i * 0.11 + 0.48);
-        });
+          const notes = [587.33, 880, 1174.66]; // D5 -> A5 -> D6 warm barista bell chime
+          notes.forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + i * 0.11);
+            gain.gain.setValueAtTime(0.001, now + i * 0.11);
+            gain.gain.exponentialRampToValueAtTime(0.24, now + i * 0.11 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.45);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + i * 0.11);
+            osc.stop(now + i * 0.11 + 0.48);
+          });
+        }
+        setTimeout(speakIncomingOrder, 280);
       } catch (e) {}
     }
+
+    // Relaxing Lo-Fi Cafe Ambience Generator (Fmaj7 -> Em7 -> Dm7 -> Cmaj7)
+    const LOFI_CHORDS = [
+      { bass: 87.31, notes: [174.61, 220.00, 261.63, 329.63] }, // Fmaj7
+      { bass: 82.41, notes: [164.81, 196.00, 246.94, 293.66] }, // Em7
+      { bass: 73.42, notes: [146.83, 174.61, 220.00, 261.63] }, // Dm7
+      { bass: 65.41, notes: [130.81, 164.81, 196.00, 246.94] }  // Cmaj7
+    ];
+
+    function scheduleLofiBar() {
+      if (!bgmPlaying) return;
+      const ctx = ensureAudioContext();
+      if (!ctx || !bgmMasterGain) return;
+
+      const chord = LOFI_CHORDS[bgmStep % LOFI_CHORDS.length];
+      bgmStep++;
+      const now = ctx.currentTime;
+      const barDur = 3.2; // 75 BPM gentle cafe tempo
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(880, now);
+      filter.connect(bgmMasterGain);
+
+      // Warm electric piano chord pad
+      chord.notes.forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+        osc.frequency.setValueAtTime(freq, now + idx * 0.045);
+        g.gain.setValueAtTime(0.001, now + idx * 0.045);
+        g.gain.linearRampToValueAtTime(0.14, now + idx * 0.045 + 0.18);
+        g.gain.exponentialRampToValueAtTime(0.015, now + barDur - 0.08);
+        osc.connect(g);
+        g.connect(filter);
+        osc.start(now + idx * 0.045);
+        osc.stop(now + barDur);
+      });
+
+      // Soft warm bass root
+      const bassOsc = ctx.createOscillator();
+      const bassGain = ctx.createGain();
+      bassOsc.type = 'sine';
+      bassOsc.frequency.setValueAtTime(chord.bass, now);
+      bassGain.gain.setValueAtTime(0.001, now);
+      bassGain.gain.linearRampToValueAtTime(0.22, now + 0.12);
+      bassGain.gain.exponentialRampToValueAtTime(0.01, now + barDur - 0.1);
+      bassOsc.connect(bassGain);
+      bassGain.connect(filter);
+      bassOsc.start(now);
+      bassOsc.stop(now + barDur);
+
+      bgmLoopTimer = setTimeout(scheduleLofiBar, 3150);
+    }
+
+    function updateBgmVolumeUI(pct) {
+      bgmVolumePct = Math.max(0, Math.min(100, Number(pct)));
+      const slider = document.getElementById('bgm-volume-slider');
+      const label = document.getElementById('bgm-volume-label');
+      if (slider) slider.value = String(bgmVolumePct);
+      if (label) label.textContent = `${bgmVolumePct}%`;
+      if (bgmMasterGain && audioCtx) {
+        bgmMasterGain.gain.setTargetAtTime((bgmVolumePct / 100) * 0.35, audioCtx.currentTime, 0.04);
+      }
+      try { localStorage.setItem('faizcaffe_bgm_volume', String(bgmVolumePct)); } catch (e) {}
+    }
+
+    function toggleLofiBgm() {
+      bgmPlaying = !bgmPlaying;
+      const btn = document.getElementById('lofi-toggle-btn');
+      const icon = document.getElementById('lofi-toggle-icon');
+      const label = document.getElementById('lofi-toggle-label');
+      if (btn) btn.setAttribute('aria-pressed', String(bgmPlaying));
+
+      if (bgmPlaying) {
+        ensureAudioContext();
+        if (btn) btn.className = 'inline-flex items-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-sm py-0.5 font-label text-label-sm transition-transform duration-state-change active:scale-95';
+        if (icon) { icon.textContent = 'pause_circle'; icon.classList.remove('text-light-primary'); }
+        if (label) label.textContent = 'Jeda Lagu';
+        scheduleLofiBar();
+        showAdminToast('Lagu santai kafe diputar');
+      } else {
+        clearTimeout(bgmLoopTimer);
+        if (btn) btn.className = 'inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface px-gutter-sm py-0.5 font-label text-label-sm hover:bg-light-surface-container transition-transform duration-state-change active:scale-95';
+        if (icon) { icon.textContent = 'music_note'; icon.classList.add('text-light-primary'); }
+        if (label) label.textContent = 'Lagu Santai';
+        showAdminToast('Lagu santai dijeda');
+      }
+    }
+
+    (function initBgmControls() {
+      updateBgmVolumeUI(bgmVolumePct);
+      const lofiBtn = document.getElementById('lofi-toggle-btn');
+      const volSlider = document.getElementById('bgm-volume-slider');
+      if (lofiBtn) lofiBtn.addEventListener('click', toggleLofiBgm);
+      if (volSlider) volSlider.addEventListener('input', (e) => updateBgmVolumeUI(e.target.value));
+    })();
 
     function renderNotifList() {
       const listEl = document.getElementById('notif-list');
