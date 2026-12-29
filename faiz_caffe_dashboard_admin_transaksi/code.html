@@ -555,6 +555,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- Populated by JS -->
     </div>
     <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-md mt-gutter-sm">
+      <button type="button" id="tx-modal-receipt-btn" class="inline-flex items-center gap-1 rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-label text-label-sm text-light-primary hover:bg-light-surface-container transition-transform active:scale-95" data-design-text-token="label-sm">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">receipt_long</span>
+        <span>Buka &amp; Cetak Struk</span>
+      </button>
       <button type="button" id="tx-modal-done" class="rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm hover:bg-light-primary-container transition-transform active:scale-95">
         <span class="font-label text-label-lg" data-design-text-token="label-lg">Tutup</span>
       </button>
@@ -820,10 +824,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <td class="px-gutter-md py-gutter-md whitespace-nowrap"><span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">${formatRp(tx.total)}</span></td>
           <td class="px-gutter-md py-gutter-md whitespace-nowrap">${statusBadge(tx.status)}</td>
           <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap">
-            <a href="../receipt-detail/RuangKafeReceipt.html" onclick="selectTxForReceipt('${tx.id}')" class="inline-flex items-center gap-1 rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-xs font-label text-label-sm text-light-primary hover:bg-light-surface-container transition-transform active:scale-95" data-design-text-token="label-sm">
-              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">receipt_long</span>
-              <span>Detail &amp; Struk</span>
-            </a>
+            <div class="inline-flex items-center gap-gutter-xs">
+              <button type="button" onclick="openTxDetail('${tx.id}')" class="inline-flex items-center gap-1 rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-xs font-label text-label-sm text-light-on-surface hover:bg-light-surface-container transition-transform active:scale-95" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">visibility</span>
+                <span>Detail</span>
+              </button>
+              <button type="button" onclick="openReceiptPage('${tx.id}')" class="inline-flex items-center gap-1 rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-xs font-label text-label-sm text-light-primary hover:bg-light-surface-container transition-transform active:scale-95" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">receipt_long</span>
+                <span>Struk</span>
+              </button>
+            </div>
           </td>
         </tr>
       `).join('');
@@ -844,26 +854,40 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             return { qty: m ? parseInt(m[1], 10) : 1, name: m ? m[2].trim() : p.trim(), opts: '', lineTotal: 0 };
           });
         }
+        const payload = JSON.stringify({
+          id: tx.id,
+          time: tx.time,
+          customer: custName,
+          tableOrType: tableOrType,
+          method: tx.method,
+          status: tx.status,
+          subtotal: subtotal,
+          pb1: pb1,
+          total: tx.total,
+          items: parsedItems
+        });
         try {
-          sessionStorage.setItem('faizcaffe_selected_tx', JSON.stringify({
-            id: tx.id,
-            time: tx.time,
-            customer: custName,
-            tableOrType: tableOrType,
-            method: tx.method,
-            status: tx.status,
-            subtotal: subtotal,
-            pb1: pb1,
-            total: tx.total,
-            items: parsedItems
-          }));
+          sessionStorage.setItem('faizcaffe_selected_tx', payload);
+          localStorage.setItem('faizcaffe_latest_receipt', payload);
         } catch (e) {}
       }
     };
 
+    window.openReceiptPage = function(id) {
+      window.selectTxForReceipt(id);
+      const p = window.location.pathname || '';
+      if (p.indexOf('/screens/admin-dashboard') !== -1) {
+        window.location.href = '../receipt-detail/RuangKafeReceipt.html';
+      } else {
+        window.location.href = '/struk';
+      }
+    };
+
+    let activeModalTxId = null;
     window.openTxDetail = function(id) {
       const tx = transactions.find(t => t.id === id);
       if (!tx) return;
+      activeModalTxId = id;
       document.getElementById('tx-modal-title').textContent = `Struk Transaksi ${tx.id}`;
       document.getElementById('tx-modal-meta').textContent = `${tx.time} • ${tx.customer}`;
       document.getElementById('tx-modal-body').innerHTML = `
@@ -874,6 +898,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       `;
       document.getElementById('tx-detail-modal').showModal();
     };
+
+    const txModalReceiptBtn = document.getElementById('tx-modal-receipt-btn');
+    if (txModalReceiptBtn) {
+      txModalReceiptBtn.addEventListener('click', () => {
+        if (activeModalTxId) window.openReceiptPage(activeModalTxId);
+      });
+    }
 
     function renderAdminMenu() {
       const body = document.getElementById('admin-menu-body');
